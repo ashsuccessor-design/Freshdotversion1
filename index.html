@@ -1,1 +1,2671 @@
-index.html
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FreshDot | Your Life, Made Smarter</title>
+
+<style>
+
+/* GENERAL STYLING */
+
+:root {
+
+    --dark-green: #07594f;
+
+    --green: #35a85c;
+
+    --light-green: #a8dc91;
+
+    --background: #edf7e9;
+
+    --white: #ffffff;
+
+    --text: #244c43;
+
+}
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+body {
+
+    font-family: Arial, sans-serif;
+
+    background: var(--background);
+
+    color: var(--text);
+
+    line-height: 1.6;
+
+}
+
+button, input, select, textarea {
+
+    font-family: inherit;
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+.container {
+
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 30px 22px;
+
+}
+
+h1, h2, h3 {
+
+    color: var(--dark-green);
+
+    line-height: 1.2;
+
+}
+
+h1 {
+
+    font-size: 48px;
+
+    margin: 18px 0;
+
+}
+
+h2 {
+
+    font-size: 32px;
+
+    margin-bottom: 18px;
+
+}
+
+h3 {
+
+    font-size: 19px;
+
+    margin-bottom: 10px;
+
+}
+
+p {
+
+    margin-bottom: 15px;
+
+}
+
+.small {
+
+    font-size: 14px;
+
+    color: #58736b;
+
+}
+
+.tagline {
+
+    color: var(--dark-green);
+
+    letter-spacing: 3px;
+
+    font-size: 11px;
+
+    font-weight: bold;
+
+}
+
+/* HEADER AND NAVIGATION */
+
+header {
+
+    background: rgba(255,255,255,0.95);
+
+    border-bottom: 1px solid #d5e8d1;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+}
+
+.header-content {
+
+    max-width: 1200px;
+
+    min-height: 75px;
+
+    margin: auto;
+
+    padding: 8px 22px;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 20px;
+
+}
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.logo-symbol {
+
+    width: 48px;
+
+    height: 48px;
+
+    background: linear-gradient(135deg, #08715c, #a8dc70);
+
+    color: white;
+
+    border-radius: 15px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 22px;
+
+    font-weight: bold;
+
+}
+
+.logo h2 {
+
+    font-size: 21px;
+
+    letter-spacing: 2px;
+
+    margin: 0;
+
+}
+
+nav {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+}
+
+nav button {
+
+    border: none;
+
+    background: transparent;
+
+    color: var(--dark-green);
+
+    padding: 10px 12px;
+
+    border-radius: 25px;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+}
+
+nav button:hover,
+
+nav button.active {
+
+    background: #dff0dc;
+
+}
+
+nav button.shop-nav {
+
+    background: var(--dark-green);
+
+    color: white;
+
+}
+
+/* BUTTONS */
+
+.btn {
+
+    display: inline-block;
+
+    background: var(--dark-green);
+
+    color: white;
+
+    padding: 13px 23px;
+
+    border: none;
+
+    border-radius: 30px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    margin: 8px 5px 8px 0;
+
+}
+
+.btn:hover {
+
+    background: var(--green);
+
+}
+
+.btn-light {
+
+    background: #e0f1dc;
+
+    color: var(--dark-green);
+
+}
+
+/* PAGE NAVIGATION */
+
+.page {
+
+    display: none;
+
+    animation: fadeIn 0.3s ease;
+
+}
+
+.page.active {
+
+    display: block;
+
+}
+
+@keyframes fadeIn {
+
+    from { opacity: 0; transform: translateY(8px); }
+
+    to { opacity: 1; transform: translateY(0); }
+
+}
+
+/* HOME PAGE */
+
+.hero {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+
+    gap: 35px;
+
+    padding: 35px 0;
+
+}
+
+.hero-text p {
+
+    font-size: 17px;
+
+}
+
+.product-display {
+
+    background: linear-gradient(145deg, #d5edcd, #f9fff6);
+
+    border-radius: 30px;
+
+    padding: 35px 20px;
+
+    text-align: center;
+
+    box-shadow: 0 10px 30px #07594f18;
+
+}
+
+.product-items {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 13px;
+
+    flex-wrap: wrap;
+
+}
+
+.sensor {
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    box-shadow: 0 5px 12px #07594f20;
+
+    display: grid;
+
+    place-items: center;
+
+    color: var(--green);
+
+    font-weight: bold;
+
+}
+
+.band {
+
+    width: 85px;
+
+    height: 125px;
+
+    border-radius: 25px;
+
+    background: white;
+
+    border: 9px solid #e6e9e7;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 12px;
+
+    color: var(--dark-green);
+
+    font-weight: bold;
+
+}
+
+.dock {
+
+    width: 90px;
+
+    height: 120px;
+
+    border-radius: 12px;
+
+    background: white;
+
+    border: 1px solid #d5e5d1;
+
+    padding: 10px 5px;
+
+    display: flex;
+
+    justify-content: space-around;
+
+    align-items: flex-start;
+
+    box-shadow: 0 5px 12px #07594f20;
+
+}
+
+.dock span {
+
+    width: 12px;
+
+    height: 10px;
+
+    border-radius: 4px;
+
+    background: #dce9dd;
+
+}
+
+.offer {
+
+    background: white;
+
+    padding: 17px;
+
+    border-left: 5px solid var(--green);
+
+    border-radius: 12px;
+
+    margin-top: 20px;
+
+}
+
+.section {
+
+    padding: 35px 0;
+
+}
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 17px;
+
+}
+
+.card {
+
+    background: white;
+
+    padding: 22px;
+
+    border: 1px solid #d6e8d1;
+
+    border-radius: 18px;
+
+    box-shadow: 0 5px 18px #07594f08;
+
+}
+
+.card-icon {
+
+    font-size: 28px;
+
+    margin-bottom: 12px;
+
+}
+
+.steps {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 15px;
+
+}
+
+.number {
+
+    background: var(--dark-green);
+
+    color: white;
+
+    border-radius: 50%;
+
+    width: 34px;
+
+    height: 34px;
+
+    display: grid;
+
+    place-items: center;
+
+    margin-bottom: 12px;
+
+    font-weight: bold;
+
+}
+
+.dark-section {
+
+    background: var(--dark-green);
+
+    color: white;
+
+    border-radius: 22px;
+
+    padding: 30px;
+
+}
+
+.dark-section h2 {
+
+    color: white;
+
+}
+
+.dark-section p {
+
+    color: #e0f1e7;
+
+}
+
+/* OTHER PAGE STYLING */
+
+.page-heading {
+
+    padding: 30px 0;
+
+}
+
+.two-columns {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 20px;
+
+}
+
+ul {
+
+    padding-left: 20px;
+
+}
+
+li {
+
+    margin-bottom: 9px;
+
+}
+
+.notice {
+
+    background: #fff8e6;
+
+    padding: 17px;
+
+    border-radius: 12px;
+
+    margin: 20px 0;
+
+}
+
+/* COMPARISON TABLE */
+
+.table-wrapper {
+
+    overflow-x: auto;
+
+    background: white;
+
+    border-radius: 15px;
+
+    border: 1px solid #d5e8d1;
+
+}
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    min-width: 750px;
+
+    font-size: 13px;
+
+}
+
+th, td {
+
+    padding: 14px 10px;
+
+    text-align: center;
+
+    border-bottom: 1px solid #e3eee0;
+
+}
+
+th {
+
+    background: #dff0dc;
+
+    color: var(--dark-green);
+
+}
+
+td:first-child,
+
+th:first-child {
+
+    text-align: left;
+
+    font-weight: bold;
+
+}
+
+.freshdot-column {
+
+    background: #eff9eb;
+
+    font-weight: bold;
+
+}
+
+.yes {
+
+    color: #16834b;
+
+    font-weight: bold;
+
+}
+
+.no {
+
+    color: #888;
+
+}
+
+.partly {
+
+    color: #a87918;
+
+    font-weight: bold;
+
+}
+
+.concept {
+
+    color: #08715c;
+
+    font-weight: bold;
+
+}
+
+/* TESTING PAGE */
+
+.testing-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 16px;
+
+}
+
+.timeline {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 15px;
+
+}
+
+.timeline .card {
+
+    border-top: 4px solid var(--green);
+
+}
+
+/* FORMS */
+
+.form-box {
+
+    background: white;
+
+    border: 1px solid #d6e8d1;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+}
+
+label {
+
+    display: block;
+
+    margin: 12px 0 5px;
+
+    color: var(--dark-green);
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+}
+
+input, select, textarea {
+
+    width: 100%;
+
+    padding: 11px;
+
+    border: 1px solid #cbdccb;
+
+    border-radius: 9px;
+
+    background: #fbfef9;
+
+}
+
+textarea {
+
+    min-height: 85px;
+
+}
+
+.form-grid {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 10px;
+
+}
+
+.message {
+
+    display: none;
+
+    background: #e2f4df;
+
+    color: var(--dark-green);
+
+    padding: 13px;
+
+    border-radius: 10px;
+
+    margin-top: 12px;
+
+    font-size: 13px;
+
+}
+
+/* FAQ */
+
+details {
+
+    background: white;
+
+    border: 1px solid #d6e8d1;
+
+    border-radius: 12px;
+
+    padding: 15px;
+
+    margin-bottom: 10px;
+
+}
+
+summary {
+
+    color: var(--dark-green);
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+}
+
+details p {
+
+    margin-top: 12px;
+
+    color: #58736b;
+
+    font-size: 14px;
+
+}
+
+/* FOOTER */
+
+footer {
+
+    background: #07564d;
+
+    color: white;
+
+    padding: 35px 22px 18px;
+
+}
+
+.footer-content {
+
+    max-width: 1150px;
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1.2fr 1fr 1fr;
+
+    gap: 35px;
+
+}
+
+footer h3 {
+
+    color: white;
+
+}
+
+footer p,
+
+footer a {
+
+    color: #d7e9df;
+
+    font-size: 13px;
+
+}
+
+.footer-pages {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px 13px;
+
+}
+
+.footer-pages a:hover {
+
+    color: #a8dc91;
+
+}
+
+.footer-note {
+
+    max-width: 1150px;
+
+    margin: 25px auto 0;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #ffffff55;
+
+    text-align: center;
+
+    font-size: 12px;
+
+    color: #d7e9df;
+
+}
+
+/* MOBILE RESPONSIVE DESIGN */
+
+@media (max-width: 850px) {
+
+    .header-content {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+    .hero {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .grid,
+
+    .steps {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+    .timeline {
+
+        grid-template-columns: repeat(2, 1fr);
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    h1 {
+
+        font-size: 36px;
+
+    }
+
+    h2 {
+
+        font-size: 27px;
+
+    }
+
+    .grid,
+
+    .steps,
+
+    .two-columns,
+
+    .testing-grid,
+
+    .timeline,
+
+    .footer-content,
+
+    .form-grid {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    nav button {
+
+        font-size: 11px;
+
+        padding: 8px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER: SAME ON ALL PAGES -->
+
+<header>
+
+    <div class="header-content">
+
+        <div class="logo">
+
+            <div class="logo-symbol">FD</div>
+
+            <div>
+
+                <h2>FRESHDOT</h2>
+
+                <span class="tagline">YOUR LIFE, MADE SMARTER</span>
+
+            </div>
+
+        </div>
+
+        <nav>
+
+            <button class="active" onclick="showPage('home', this)">Home</button>
+
+            <button onclick="showPage('how', this)">How it works</button>
+
+            <button onclick="showPage('why', this)">Why FreshDot</button>
+
+            <button onclick="showPage('testing', this)">Product testing recruitment</button>
+
+            <button class="shop-nav" onclick="showPage('shop', this)">Shop FreshDot</button>
+
+        </nav>
+
+    </div>
+
+</header>
+
+<main class="container">
+
+<!-- ================================= -->
+
+<!-- PAGE 1: HOME -->
+
+<!-- ================================= -->
+
+<section class="page active" id="home">
+
+    <div class="hero">
+
+        <div class="hero-text">
+
+            <span class="tagline">ONE SMART SYSTEM · FIVE DEVICES</span>
+
+            <h1>Everyday care, made smarter.</h1>
+
+            <p>
+
+                FreshDot is an affordable, reusable, AI-powered
+
+                smart monitoring concept that brings four
+
+                multifunctional sensors and one wearable
+
+                VitalBand together to help you monitor your
+
+                health, home and everyday responsibilities.
+
+            </p>
+
+            <button class="btn" onclick="showPage('shop')">
+
+                Shop FreshDot →
+
+            </button>
+
+            <button class="btn btn-light" onclick="showPage('how')">
+
+                How it works
+
+            </button>
+
+            <div class="offer">
+
+                <strong>Special offer: 20% OFF!</strong>
+
+                <p>Available for 4 days only.</p>
+
+            </div>
+
+        </div>
+
+        <!-- PRODUCT VISUAL -->
+
+        <div class="product-display">
+
+            <h3>FreshDot Smart Monitoring Kit</h3>
+
+            <div class="product-items">
+
+                <div class="sensor">FD</div>
+
+                <div class="sensor">FD</div>
+
+                <div class="sensor">FD</div>
+
+                <div class="sensor">FD</div>
+
+                <div class="band">
+
+                    VitalBand
+
+                </div>
+
+                <div class="dock">
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                    <span></span>
+
+                </div>
+
+            </div>
+
+            <p class="small">
+
+                Four smart sensors · VitalBand · Charging dock
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Four ways FreshDot can change everyday life</h2>
+
+        <div class="grid">
+
+            <div class="card">
+
+                <div class="card-icon">♡</div>
+
+                <h3>Health Awareness</h3>
+
+                <p class="small">
+
+                    The VitalBand is designed to monitor
+
+                    selected health indicators such as
+
+                    heart rate and wrist temperature.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">⌂</div>
+
+                <h3>Home and Food Safety</h3>
+
+                <p class="small">
+
+                    Monitor compatible temperature
+
+                    conditions and detect water leaks
+
+                    in selected areas.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">♧</div>
+
+                <h3>Smart Reminders</h3>
+
+                <p class="small">
+
+                    AI voice assistance and reminders
+
+                    can help with medication and
+
+                    everyday responsibilities.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="card-icon">↯</div>
+
+                <h3>One Convenient Kit</h3>
+
+                <p class="small">
+
+                    Four reusable sensors, one VitalBand
+
+                    and a charging dock in one system.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>How FreshDot works in four steps</h2>
+
+        <div class="steps">
+
+            <div class="card">
+
+                <div class="number">1</div>
+
+                <h3>Register and Set Up</h3>
+
+                <p class="small">
+
+                    Download the FreshDot app and
+
+                    register an account.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="number">2</div>
+
+                <h3>Connect Devices</h3>
+
+                <p class="small">
+
+                    Connect the four sensors and
+
+                    VitalBand through Bluetooth.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="number">3</div>
+
+                <h3>Choose Your Tasks</h3>
+
+                <p class="small">
+
+                    Select your preferred monitoring
+
+                    tasks through the app.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <div class="number">4</div>
+
+                <h3>Monitor and Respond</h3>
+
+                <p class="small">
+
+                    Check readings, alerts and
+
+                    reminders through the app.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="section dark-section">
+
+        <h2>Made for everyday life</h2>
+
+        <p>
+
+            FreshDot is designed for busy families,
+
+            working adults and people responsible for
+
+            homes, offices, restaurants, shops and
+
+            other environments. For example, a
+
+            restaurant owner could use compatible
+
+            monitoring tasks to check selected food
+
+            storage temperatures and water leaks.
+
+        </p>
+
+    </div>
+
+    <div class="section" style="text-align:center">
+
+        <h2>Choose FreshDot Today!</h2>
+
+        <p>
+
+            Get a special 20% offer.
+
+            Available for 4 days only.
+
+        </p>
+
+        <button class="btn" onclick="showPage('shop')">
+
+            Shop FreshDot →
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+
+<!-- PAGE 2: HOW IT WORKS -->
+
+<!-- ================================= -->
+
+<section class="page" id="how">
+
+    <div class="page-heading">
+
+        <span class="tagline">GETTING STARTED</span>
+
+        <h1>How FreshDot Works</h1>
+
+        <p>
+
+            Follow these steps to set up your devices,
+
+            choose your monitoring tasks and use the
+
+            FreshDot application.
+
+        </p>
+
+    </div>
+
+    <div class="steps">
+
+        <div class="card">
+
+            <div class="number">1</div>
+
+            <h3>Download and Register</h3>
+
+            <p class="small">
+
+                Download the FreshDot app and create
+
+                an account. Registration is required
+
+                to use the app.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">2</div>
+
+            <h3>Charge Your Devices</h3>
+
+            <p class="small">
+
+                Charge the four sensors and VitalBand
+
+                using the charging dock and USB charger.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">3</div>
+
+            <h3>Connect Through Bluetooth</h3>
+
+            <p class="small">
+
+                Turn on Bluetooth on your phone and
+
+                follow the app instructions to connect
+
+                the devices.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">4</div>
+
+            <h3>Select Your Monitoring Task</h3>
+
+            <p class="small">
+
+                Choose an available task in the app,
+
+                such as temperature monitoring or
+
+                water-leak detection.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">5</div>
+
+            <h3>Place the Sensor</h3>
+
+            <p class="small">
+
+                Position the sensor according to
+
+                the instructions for the selected task.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">6</div>
+
+            <h3>Set Alerts and Reminders</h3>
+
+            <p class="small">
+
+                Select your preferred reminders and
+
+                alerts for supported monitoring tasks.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">7</div>
+
+            <h3>Check the App</h3>
+
+            <p class="small">
+
+                Review readings, reminders and
+
+                device status through the application.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <div class="number">8</div>
+
+            <h3>Recharge and Maintain</h3>
+
+            <p class="small">
+
+                Recharge your devices when needed
+
+                and follow the care instructions.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="section two-columns">
+
+        <div class="card">
+
+            <h2>What You Get From Using FreshDot</h2>
+
+            <ul>
+
+                <li>Four reusable multifunctional sensors.</li>
+
+                <li>One wearable FreshDot VitalBand.</li>
+
+                <li>One connected mobile application.</li>
+
+                <li>Health awareness features.</li>
+
+                <li>Temperature and water-leak monitoring.</li>
+
+                <li>AI-powered voice reminders.</li>
+
+                <li>Charging dock and USB charger.</li>
+
+                <li>Instruction booklet.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>What FreshDot Will Not Do</h2>
+
+            <ul>
+
+                <li>It will not diagnose medical conditions.</li>
+
+                <li>It will not replace professional medical advice.</li>
+
+                <li>It will not guarantee detection of every emergency.</li>
+
+                <li>It will not provide remote monitoring while away.</li>
+
+                <li>It will not provide cloud data storage.</li>
+
+                <li>It will not provide online AI services in this concept version.</li>
+
+                <li>It will not work without charging and the required connections.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="notice">
+
+        <strong>Important:</strong>
+
+        FreshDot is currently a student concept.
+
+        Its features, accuracy and performance
+
+        still need to be confirmed through
+
+        prototype development and testing.
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+
+<!-- PAGE 3: WHY FRESHDOT -->
+
+<!-- ================================= -->
+
+<section class="page" id="why">
+
+    <div class="page-heading">
+
+        <span class="tagline">THE REASON BEHIND THE IDEA</span>
+
+        <h1>Why Not Use What Already Exists?</h1>
+
+        <p><strong>Good question. Here is an honest comparison.</strong></p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>The Problem We Are Solving</h2>
+
+        <p>
+
+            Many existing products focus on solving
+
+            one specific problem. A temperature
+
+            monitor may focus on temperature and
+
+            humidity, a leak sensor on water
+
+            detection, a pill dispenser on medication
+
+            schedules and a freshness indicator on
+
+            food condition. People may therefore
+
+            need to purchase, set up and manage
+
+            several separate products and apps.
+
+            FreshDot aims to bring selected functions
+
+            together in one reusable kit and connected
+
+            application. However, specialised products
+
+            may provide more focused features or
+
+            proven performance, so FreshDot must
+
+            demonstrate that its combined approach
+
+            is genuinely useful.
+
+        </p>
+
+    </div>
+
+    <div class="section">
+
+        <h2>Feature Comparison</h2>
+
+        <p class="small">
+
+            This is an initial comparison of selected
+
+            products. FreshDot's features are proposed
+
+            concept features and have not yet been tested.
+
+        </p>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Features</th>
+
+                        <th class="freshdot-column">FreshDot</th>
+
+                        <th>Govee</th>
+
+                        <th>Aqara</th>
+
+                        <th>Medikyu Multi</th>
+
+                        <th>Mimica Bump</th>
+
+                        <th>3M MonitorMark</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+
+                        <td>Temperature Monitoring</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="no">No</td>
+
+                        <td class="partly">Partly</td>
+
+                        <td class="yes">Yes</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Water Leak Detection</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="no">No</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Medication Reminders</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Food Freshness / Time-Temperature</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="partly">Partly</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="yes">Yes</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Wearable Health Awareness</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>AI Voice / Task Reminders</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="no">No</td>
+
+                        <td class="partly">Partly</td>
+
+                        <td class="partly">Partly</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>Multiple Functions in One Kit</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="no">No</td>
+
+                        <td class="partly">Partly</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                    </tr>
+
+                    <tr>
+
+                        <td>One Connected App</td>
+
+                        <td class="freshdot-column concept">Proposed</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="yes">Yes</td>
+
+                        <td class="partly">Model-based</td>
+
+                        <td class="no">No</td>
+
+                        <td class="no">No</td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p class="small">
+
+            Note: Aqara has different products and
+
+            integrations. Features depend on the
+
+            selected model and setup. This is an
+
+            initial concept comparison, not a
+
+            verified technical audit.
+
+        </p>
+
+    </div>
+
+    <div class="section card">
+
+        <h2>In One Sentence</h2>
+
+        <p>
+
+            FreshDot's main proposed advantage is
+
+            bringing selected health-awareness,
+
+            home-safety, temperature and reminder
+
+            functions together in one reusable
+
+            five-device kit with a shared app,
+
+            reducing the need to manage multiple
+
+            separate products for those tasks.
+
+        </p>
+
+    </div>
+
+    <div class="section dark-section">
+
+        <h2>See If It Works in Your Place</h2>
+
+        <p>
+
+            Whether it is a home, office, restaurant,
+
+            shop, bank, school or another building,
+
+            FreshDot is designed to explore monitoring
+
+            needs across different environments.
+
+        </p>
+
+        <button class="btn btn-light" onclick="showPage('testing')">
+
+            About Product Testing →
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+
+<!-- PAGE 4: PRODUCT TESTING RECRUITMENT -->
+
+<!-- ================================= -->
+
+<section class="page" id="testing">
+
+    <div class="page-heading">
+
+        <span class="tagline">HELP US IMPROVE FRESHDOT</span>
+
+        <h1>Be Among the First to Experience FreshDot</h1>
+
+        <p>
+
+            We are inviting our first ten participants,
+
+            each from different environments, to test
+
+            FreshDot in real-life settings. We are
+
+            looking for one participant from each
+
+            location, such as a home, office, restaurant,
+
+            bank or other buildings and environments,
+
+            to help us test and improve FreshDot.
+
+        </p>
+
+    </div>
+
+    <div class="testing-grid section">
+
+        <div class="card">
+
+            <h3>Suggested Locations</h3>
+
+            <ul>
+
+                <li>Home</li>
+
+                <li>Office</li>
+
+                <li>Restaurant</li>
+
+                <li>Bank</li>
+
+                <li>School or university</li>
+
+                <li>Hospital or clinic</li>
+
+                <li>Shopping mall</li>
+
+                <li>Hotel</li>
+
+                <li>Factory or workplace</li>
+
+                <li>Other environments</li>
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Free Participation</h3>
+
+            <p>
+
+                No payment or card details are
+
+                required. You can decide at the end
+
+                whether FreshDot is useful for you
+
+                after the testing period.
+
+            </p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>No New Equipment</h3>
+
+            <p>
+
+                All you need is your phone for the app,
+
+                a suitable internet and Bluetooth
+
+                connection for setup and supported
+
+                features, and charging at the right time.
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="section">
+
+        <h2>What Happens During the 6 Months of Testing Period?</h2>
+
+        <div class="timeline">
+
+            <div class="card">
+
+                <h3>Month 1 – Setup and Initial Testing</h3>
+
+                <p class="small">
+
+                    Installation, learning the features
+
+                    and checking initial performance.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Month 2 – Regular Usage</h3>
+
+                <p class="small">
+
+                    Participants use FreshDot regularly
+
+                    in their assigned environments.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Month 3 – Accuracy and Reliability</h3>
+
+                <p class="small">
+
+                    Evaluate sensor accuracy, alerts,
+
+                    reminders and consistency.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Month 4 – Durability and Battery Performance</h3>
+
+                <p class="small">
+
+                    Assess battery life, charging,
+
+                    connectivity and physical durability.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Month 5 – Long-Term Performance</h3>
+
+                <p class="small">
+
+                    Monitor performance over continued
+
+                    use and identify recurring problems.
+
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Month 6 – Final Evaluation</h3>
+
+                <p class="small">
+
+                    Collect participant feedback,
+
+                    evaluate results and identify
+
+                    necessary improvements.
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="two-columns section">
+
+        <div class="card">
+
+            <h2>What We Want to Learn</h2>
+
+            <ul>
+
+                <li>How useful FreshDot is in different environments.</li>
+
+                <li>Whether the sensors provide consistent readings.</li>
+
+                <li>Whether alerts and reminders are helpful.</li>
+
+                <li>How easy the app and devices are to use.</li>
+
+                <li>How well battery and connectivity perform.</li>
+
+                <li>What improvements are necessary.</li>
+
+            </ul>
+
+        </div>
+
+        <div class="card">
+
+            <h2>What We Ask of You</h2>
+
+            <ul>
+
+                <li>Use FreshDot regularly during testing.</li>
+
+                <li>Follow setup and safety instructions.</li>
+
+                <li>Keep devices charged.</li>
+
+                <li>Report connection or device problems.</li>
+
+                <li>Share honest feedback.</li>
+
+                <li>Complete a final evaluation.</li>
+
+            </ul>
+
+        </div>
+
+    </div>
+
+    <div class="section dark-section">
+
+        <h2>Ready to Try It?</h2>
+
+        <p>
+
+            Join our FreshDot testing team.
+
+            Tell us about your environment and
+
+            we will be in touch.
+
+        </p>
+
+        <button class="btn btn-light"
+
+                onclick="document.getElementById('join-form').scrollIntoView({behavior:'smooth'})">
+
+            Join →
+
+        </button>
+
+    </div>
+
+    <div class="section form-box" id="join-form">
+
+        <h2>Join Our Testing Team</h2>
+
+        <p class="small">
+
+            This is a demonstration form only.
+
+            It is not connected to a live recruitment system.
+
+        </p>
+
+        <form onsubmit="demoForm(event, 'join-message')">
+
+            <label>Your Name</label>
+
+            <input type="text" required placeholder="Enter your name">
+
+            <label>Email Address</label>
+
+            <input type="email" required placeholder="Enter your email">
+
+            <label>Phone Number</label>
+
+            <input type="tel" placeholder="Enter your phone number">
+
+            <label>Suggested Environment</label>
+
+            <select required>
+
+                <option value="">Choose your environment</option>
+
+                <option>Home</option>
+
+                <option>Office</option>
+
+                <option>Restaurant</option>
+
+                <option>Bank</option>
+
+                <option>School or University</option>
+
+                <option>Hospital or Clinic</option>
+
+                <option>Shopping Mall</option>
+
+                <option>Hotel</option>
+
+                <option>Factory or Workplace</option>
+
+                <option>Other</option>
+
+            </select>
+
+            <label>Tell Us About Your Environment</label>
+
+            <textarea placeholder="Enter a short description"></textarea>
+
+            <button class="btn" type="submit">
+
+                Send My Interest
+
+            </button>
+
+            <div class="message" id="join-message"></div>
+
+        </form>
+
+    </div>
+
+</section>
+
+<!-- ================================= -->
+
+<!-- PAGE 5: SHOP FRESHDOT -->
+
+<!-- ================================= -->
+
+<section class="page" id="shop">
+
+    <div class="page-heading">
+
+        <span class="tagline">PRODUCT INFORMATION</span>
+
+        <h1>Shop FreshDot and Questions</h1>
+
+        <p>
+
+            Get to know how FreshDot works
+
+            in your environment.
+
+        </p>
+
+    </div>
+
+    <div class="two-columns">
+
+        <!-- COMMON QUESTIONS -->
+
+        <div>
+
+            <div class="card">
+
+                <h2>Common Questions</h2>
+
+                <details open>
+
+                    <summary>Do I need to install a new app?</summary>
+
+                    <p>
+
+                        Yes. You need to download the
+
+                        FreshDot app and register an
+
+                        account to set up and use the
+
+                        devices. The FreshDot app is
+
+                        currently to be announced.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>Do I need technical knowledge?</summary>
+
+                    <p>
+
+                        FreshDot is designed to be simple
+
+                        to set up and use. An instruction
+
+                        booklet and app guidance are
+
+                        intended to help users.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>Can I monitor my home when away?</summary>
+
+                    <p>
+
+                        No. This concept does not include
+
+                        remote monitoring, cloud storage
+
+                        or notifications while you are
+
+                        away from the connected devices.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>Do all five devices need charging?</summary>
+
+                    <p>
+
+                        Yes. The four sensors and VitalBand
+
+                        are rechargeable and are designed
+
+                        to use the supplied charging system.
+
+                    </p>
+
+                </details>
+
+                <details>
+
+                    <summary>Is FreshDot a medical device?</summary>
+
+                    <p>
+
+                        No. The VitalBand is intended
+
+                        for general health awareness.
+
+                        It does not diagnose or treat
+
+                        medical conditions.
+
+                    </p>
+
+                </details>
+
+            </div>
+
+            <div class="card section">
+
+                <h3>Contact</h3>
+
+                <p>
+
+                    Email:
+
+                    <a href="mailto:Freshdot@gmail.com">
+
+                        Freshdot@gmail.com
+
+                    </a>
+
+                </p>
+
+                <p>FreshDot app: To be announced</p>
+
+            </div>
+
+        </div>
+
+        <!-- PURCHASE FORM -->
+
+        <div class="form-box">
+
+            <span class="tagline">LIMITED-TIME OFFER</span>
+
+            <h2>Buy Now With 20% Off</h2>
+
+            <p class="small">Special offer · Available for 4 days only</p>
+
+            <div class="offer">
+
+                <strong>FreshDot Kit Includes:</strong>
+
+                <p>
+
+                    Four multifunctional sensors,
+
+                    one VitalBand, charging dock,
+
+                    USB charger and instruction booklet.
+
+                </p>
+
+            </div>
+
+            <form onsubmit="demoForm(event, 'shop-message')">
+
+                <div class="form-grid">
+
+                    <div>
+
+                        <label>Full Name</label>
+
+                        <input type="text" required placeholder="Your name">
+
+                    </div>
+
+                    <div>
+
+                        <label>Email Address</label>
+
+                        <input type="email" required placeholder="Your email">
+
+                    </div>
+
+                    <div>
+
+                        <label>Phone Number</label>
+
+                        <input type="tel" required placeholder="Your number">
+
+                    </div>
+
+                    <div>
+
+                        <label>City / Place</label>
+
+                        <input type="text" required placeholder="Your city">
+
+                    </div>
+
+                </div>
+
+                <label>Delivery Address</label>
+
+                <textarea required placeholder="Enter your address"></textarea>
+
+                <label>Payment Method</label>
+
+                <select required>
+
+                    <option value="">Choose payment method</option>
+
+                    <option>Cash on Delivery</option>
+
+                    <option>Bank Transfer</option>
+
+                    <option>Card Payment (if available)</option>
+
+                </select>
+
+                <label>Quantity</label>
+
+                <select>
+
+                    <option>1 Kit</option>
+
+                    <option>2 Kits</option>
+
+                    <option>3 Kits</option>
+
+                </select>
+
+                <button class="btn" type="submit">
+
+                    Continue With Sample Order →
+
+                </button>
+
+                <div class="message" id="shop-message"></div>
+
+            </form>
+
+            <p class="small">
+
+                <strong>Demo form:</strong>
+
+                This sample site is not connected to a server,
+
+                so nothing you type here is sent or stored.
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- ================================= -->
+
+<!-- FOOTER: SAME ON ALL FIVE PAGES -->
+
+<!-- ================================= -->
+
+<footer>
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>FreshDot</h3>
+
+            <p>
+
+                An affordable, reusable smart monitoring
+
+                concept designed to bring selected health,
+
+                home-safety and everyday reminder
+
+                functions together.
+
+            </p>
+
+        </div>
+
+        <div>
+
+            <h3>Pages</h3>
+
+            <div class="footer-pages">
+
+                <a href="#" onclick="showPage('home'); return false;">Home</a>
+
+                <a href="#" onclick="showPage('how'); return false;">How it works</a>
+
+                <a href="#" onclick="showPage('why'); return false;">Why FreshDot</a>
+
+                <a href="#" onclick="showPage('testing'); return false;">Product testing recruitment</a>
+
+                <a href="#" onclick="showPage('shop'); return false;">Shop FreshDot</a>
+
+            </div>
+
+        </div>
+
+        <div>
+
+            <h3>Contact</h3>
+
+            <p>
+
+                Freshdot@gmail.com
+
+                <br>
+
+                FreshDot app: To be announced
+
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="footer-note">
+
+        FreshDot is a student concept created for a
+
+        course assignment. It is not yet a live product,
+
+        and the Shop FreshDot or testing recruitment
+
+        described on this site has not started.
+
+    </div>
+
+</footer>
+
+<!-- ================================= -->
+
+<!-- JAVASCRIPT -->
+
+<!-- ================================= -->
+
+<script>
+
+// SWITCH BETWEEN THE FIVE WEBSITE PAGES
+
+function showPage(pageId, clickedButton) {
+
+    // Hide all pages
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+
+        page.classList.remove("active");
+
+    });
+
+    // Show selected page
+
+    document.getElementById(pageId).classList.add("active");
+
+    // Remove active navigation style
+
+    const buttons = document.querySelectorAll("nav button");
+
+    buttons.forEach(function(button) {
+
+        button.classList.remove("active");
+
+    });
+
+    // Highlight selected navigation button
+
+    if (clickedButton) {
+
+        clickedButton.classList.add("active");
+
+    } else {
+
+        const matchingButton = document.querySelector(
+
+            'nav button[onclick*="' + pageId + '"]'
+
+        );
+
+        if (matchingButton) {
+
+            matchingButton.classList.add("active");
+
+        }
+
+    }
+
+    // Return to top of the page
+
+    window.scrollTo({
+
+        top: 0,
+
+        behavior: "smooth"
+
+    });
+
+}
+
+// DEMONSTRATION FORM FUNCTION
+
+function demoForm(event, messageId) {
+
+    event.preventDefault();
+
+    const message = document.getElementById(messageId);
+
+    message.innerText =
+
+        "Thank you for your interest! This is a sample website only. Your information has not been sent or stored.";
+
+    message.style.display = "block";
+
+}
+
+</script>
+
+</body>
+
+</html>
